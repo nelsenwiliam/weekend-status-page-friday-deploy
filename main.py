@@ -10,6 +10,9 @@ LINE = (
 
 
 def main() -> None:
+    # The gate accepts 1..140 characters; fail loudly rather than ship
+    # an invalid line if this text is ever edited past the cap.
+    assert 1 <= len(LINE) <= 140, len(LINE)
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(LINE + "\n", encoding="utf-8")
